@@ -7,5 +7,7 @@ defmodule ApiTodoPocWeb.Router do
 
   scope "/api", ApiTodoPocWeb do
     pipe_through :api
+
+    resources "/todos", TodoController, except: [:new, :edit]
   end
 end
