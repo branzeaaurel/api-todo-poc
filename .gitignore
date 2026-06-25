@@ -1,4 +1,7 @@
 .env
 /_build/
 /deps/
+/.elixir_ls/
+/cover/
+/doc/
 erl_crash.dump
