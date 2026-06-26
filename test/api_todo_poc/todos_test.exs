@@ -21,7 +21,13 @@ defmodule ApiTodoPoc.TodosTest do
     end
 
     test "create_todo/1 with valid data creates a todo" do
-      valid_attrs = %{priority: 3, description: "some description", title: "some title", completed: true, due_date: ~D[2026-06-24]}
+      valid_attrs = %{
+        priority: 3,
+        description: "some description",
+        title: "some title",
+        completed: true,
+        due_date: ~D[2026-06-24]
+      }
 
       assert {:ok, %Todo{} = todo} = Todos.create_todo(valid_attrs)
       assert todo.priority == 3
@@ -37,7 +43,14 @@ defmodule ApiTodoPoc.TodosTest do
 
     test "update_todo/2 with valid data updates the todo" do
       todo = todo_fixture()
-      update_attrs = %{priority: 4, description: "some updated description", title: "some updated title", completed: false, due_date: ~D[2026-06-25]}
+
+      update_attrs = %{
+        priority: 4,
+        description: "some updated description",
+        title: "some updated title",
+        completed: false,
+        due_date: ~D[2026-06-25]
+      }
 
       assert {:ok, %Todo{} = todo} = Todos.update_todo(todo, update_attrs)
       assert todo.priority == 4

@@ -10,4 +10,10 @@ defmodule ApiTodoPocWeb.Router do
 
     resources "/todos", TodoController, except: [:new, :edit]
   end
+
+  scope "/api" do
+    pipe_through :api
+
+    forward "/graphql", Absinthe.Plug, schema: ApiTodoPocWeb.Schema
+  end
 end
