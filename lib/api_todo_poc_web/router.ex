@@ -16,4 +16,13 @@ defmodule ApiTodoPocWeb.Router do
 
     forward "/graphql", Absinthe.Plug, schema: ApiTodoPocWeb.Schema
   end
+
+  if Mix.env() == :dev do
+    scope "/api" do
+      forward "/graphiql", Absinthe.Plug.GraphiQL,
+        schema: ApiTodoPocWeb.Schema,
+        interface: :simple,
+        default_url: "/api/graphql"
+    end
+  end
 end
