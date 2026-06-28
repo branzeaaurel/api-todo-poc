@@ -37,56 +37,50 @@ defmodule ApiTodoPocWeb.TodoGraphqlTest do
       mutation = """
       mutation {
         createTodo(input: {title: "Learn Absinthe"}) {
-          todo {
-            id
-            title
-            description
-            completed
-            priority
-            dueDate
-          }
-          errors {
-            field
-            message
-          }
+          accepted
+          todoId
         }
       }
       """
 
       conn = post(conn, ~p"/api/graphql", query: mutation)
 
-      assert %{"data" => %{"createTodo" => %{"todo" => todo, "errors" => errors}}} =
-               json_response(conn, 200)
+      response = json_response(conn, 200)
 
-      assert todo["title"] == "Learn Absinthe"
-      assert todo["completed"] == false
-      assert todo["priority"] == 2
-      assert todo["dueDate"]
-      assert errors == []
+      assert %{"data" => %{"createTodo" => payload}} = response
+      refute Map.has_key?(response, "errors")
+
+      assert payload["accepted"] == true
+      refute is_nil(payload["todoId"])
+
+      Process.sleep(300)
     end
 
     test "returns validation errors when title is missing", %{conn: conn} do
       mutation = """
       mutation {
         createTodo(input: {priority: 2}) {
-          todo {
-            id
-            title
-          }
-          errors {
-            field
-            message
-          }
+          accepted
+          todoId
         }
       }
       """
 
       conn = post(conn, ~p"/api/graphql", query: mutation)
 
-      assert %{"data" => %{"createTodo" => %{"todo" => nil, "errors" => errors}}} =
-               json_response(conn, 200)
+      assert %{
+               "data" => %{"createTodo" => nil},
+               "errors" => [
+                 %{
+                   "code" => "BAD_USER_INPUT",
+                   "details" => details,
+                   "message" => "Validation failed"
+                 }
+                 | _
+               ]
+             } = json_response(conn, 200)
 
-      assert %{"field" => "title", "message" => "can't be blank"} in errors
+      assert %{"field" => "title", "message" => "can't be blank"} in details
     end
   end
 end

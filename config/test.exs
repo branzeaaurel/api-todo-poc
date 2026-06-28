@@ -13,6 +13,15 @@ config :api_todo_poc, ApiTodoPoc.Repo,
   pool: Ecto.Adapters.SQL.Sandbox,
   pool_size: System.schedulers_online() * 2
 
+config :api_todo_poc, ApiTodoPoc.EventStore,
+  serializer: EventStore.JsonSerializer,
+  username: "postgres",
+  password: "postgres",
+  database: "api_todo_poc_eventstore_test",
+  hostname: "postgres",
+  port: 5432,
+  pool_size: 10
+
 # We don't run a server during test. If one is required,
 # you can enable the server option below.
 config :api_todo_poc, ApiTodoPocWeb.Endpoint,

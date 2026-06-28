@@ -9,7 +9,17 @@ import Config
 
 config :api_todo_poc,
   ecto_repos: [ApiTodoPoc.Repo],
-  generators: [timestamp_type: :utc_datetime]
+  generators: [timestamp_type: :utc_datetime],
+  event_stores: [ApiTodoPoc.EventStore]
+
+config :api_todo_poc, ApiTodoPoc.EventStore,
+  serializer: EventStore.JsonSerializer,
+  username: "postgres",
+  password: "postgres",
+  database: "api_todo_poc_eventstore",
+  hostname: "postgres",
+  port: 5432,
+  pool_size: 10
 
 # Configure the endpoint
 config :api_todo_poc, ApiTodoPocWeb.Endpoint,

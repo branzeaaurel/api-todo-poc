@@ -15,7 +15,9 @@ defmodule ApiTodoPoc.Application do
       # Start a worker by calling: ApiTodoPoc.Worker.start_link(arg)
       # {ApiTodoPoc.Worker, arg},
       # Start to serve requests, typically the last entry
-      ApiTodoPocWeb.Endpoint
+      ApiTodoPocWeb.Endpoint,
+      ApiTodoPoc.CommandedApp,
+      ApiTodoPoc.Todos.Projectors.TodoProjector
     ]
 
     # See https://elixir.hexdocs.pm/Supervisor.html
